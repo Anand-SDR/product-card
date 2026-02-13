@@ -1,0 +1,129 @@
+:root {
+  /* Layout Spacing */
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 48px;
+
+  /* Colors - Semantic Naming */
+  --bg-dark: #121212;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --accent: #000000;
+  --accent-hover: #222222;
+
+  /* Shadows */
+  --shadow-idle: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: white;
+  -webkit-font-smoothing: antialiased; /* Smoother text rendering */
+}
+
+.container {
+  max-width: 1280px; /* Essential for large monitors */
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.6rem); /* Responsive typography */
+  font-weight: 800;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  /* 'auto-fill' creates a balanced layout regardless of item count */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+.card {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border-radius: 16px;
+  padding: var(--space-sm); /* Padding slightly reduced for tighter look */
+  box-shadow: var(--shadow-idle);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother curve */
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* Fixed ratio is better than fixed height */
+  background: #f8f8f8;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: var(--space-sm);
+}
+
+.image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 'cover' looks more professional than 'contain' */
+  transition: transform 0.5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05); /* Subtle zoom on hover */
+}
+
+.card h3 {
+  font-size: 1.125rem;
+  margin: 8px 0 4px;
+  line-height: 1.4;
+}
+
+.desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex-grow: 1; /* Pushes the price/button to the bottom regardless of text length */
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:focus-visible { /* Pro accessibility for keyboard users */
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: scale(0.98); /* Tactile feedback */
+}
